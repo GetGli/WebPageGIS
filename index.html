@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peta GIS Rute Kuliner &amp; Cafe Cimahi–Bandung</title>
+  <link rel="stylesheet" href="./assets/css/map-app.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1>Peta GIS Rute Kuliner &amp; Cafe Cimahi–Bandung</h1>
+      <p>Visualisasi jaringan rute berbasis GeoJSON, CrootJS, dan OpenStreetMap</p>
+    </div>
+  </header>
+
+  <main class="container workspace">
+    <aside class="control-panel" aria-label="Panel kontrol perjalanan">
+      <section class="card">
+        <h2>Pilih Destinasi</h2>
+        <p class="origin-label">Titik Awal: <strong>Alun-Alun Cimahi</strong></p>
+        <label for="route-choice">Tujuan Perjalanan</label>
+        <select id="route-choice" name="route"></select>
+        <div class="button-group">
+          <button type="button" id="btn-random" class="btn btn-secondary">Acak Tujuan</button>
+          <button type="button" id="btn-center" class="btn btn-secondary">Pusatkan Rute</button>
+          <button type="button" id="btn-all" class="btn btn-primary">Lihat Semua 10 Rute</button>
+        </div>
+      </section>
+
+      <section class="card info-card">
+        <h2>Informasi Perjalanan</h2>
+        <dl class="metrics">
+          <div><dt>Tujuan Aktif</dt><dd id="info-name">-</dd></div>
+          <div><dt>Jarak Tempuh</dt><dd id="info-distance">-</dd></div>
+          <div><dt>Estimasi Durasi</dt><dd id="info-duration">-</dd></div>
+          <div><dt>Jumlah Titik Koordinat</dt><dd id="info-vertices">-</dd></div>
+          <div class="highlight-fare"><dt>Simulasi Ongkos (Min. Rp10.000)</dt><dd id="info-fare">-</dd></div>
+        </dl>
+      </section>
+
+      <section class="card dataset-card">
+        <h2>Dataset GeoJSON</h2>
+        <p id="data-status" class="status-badge">Memuat dataset rute...</p>
+        <div class="link-group">
+          <a href="./data/rute-cimahi-bandung.geojson" target="_blank" rel="noopener" class="btn btn-outline">Lihat GeoJSON</a>
+          <a href="./data/rute-cimahi-bandung.geojson" download="rute-cimahi-bandung.geojson" class="btn btn-outline">Unduh GeoJSON</a>
+        </div>
+      </section>
+    </aside>
+
+    <section class="map-panel" aria-label="Area peta interaktif">
+      <div id="map" class="map-canvas" role="application" aria-label="Peta rute perjalanan"></div>
+      <p class="disclaimer">
+        Catatan: Aplikasi ini merupakan prototipe pembelajaran Sistem Informasi Geografis (SIG).
+        Jarak, durasi, dan estimasi ongkos merupakan nilai simulasi dan bukan tarif resmi layanan transportasi.
+      </p>
+    </section>
+  </main>
+
+  <script type="module" src="./assets/js/map-app.js"></script>
+</body>
+</html>
